@@ -1,0 +1,287 @@
+{
+  "metadata": {
+    "title": "One row, two datasets: a silent bug in DESeq2 lfcShrink — calibration collapse, literature impact across 12 high-visibility studies, and a 5-line fix",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-11-27",
+    "prereserve_doi": true,
+    "creators": [
+      {
+        "name": "Kamholtz, Ben",
+        "affiliation": "Independent Researcher",
+        "orcid": "0009-0002-7144-2239"
+      }
+    ],
+    "description": "<p>This release archives the complete reproducible bundle (Human-Readable Showcase PDF, Peer-Review Technical Audit PDF with formal Proposition 1 proof, offline Interactive Real-R HTML Explorer, high-resolution Figures 1–2, hardened R audit/fix script <code>deseq2_splitbrain_check.R</code>, and verified per-gene/cohort data tables) characterizing the Cook's outlier replacement count-provenance bug in <code>DESeq2::lfcShrink(..., type = \"apeglm\" | \"normal\")</code> (present since <code>lfcShrink()</code> launched in April 2017; first reported upstream by Jaret Arnold / <code>musharna</code>, Virginia Tech, in <a href=\"https://github.com/thelovelab/DESeq2/issues/136\">thelovelab/DESeq2#136</a> on 1 October 2026, pinpointing <code>R/lfcShrink.R:354</code> and <code>:293</code> and closed 26 minutes later with documentation commit <code>66bb31a</code>).</p><p>Primary-source verification of Love, Huber &amp; Anders (2014, <em>Genome Biology</em> <code>Sec11</code>/<code>Sec4</code>) and Zhu, Ibrahim &amp; Love (2019, <em>Bioinformatics</em>; zero mentions of Cook's outliers) confirms that mixing raw counts with outlier-replaced dispersions and Wald tests was never endorsed; git history further shows the author fixed the exact same oversight in <code>getContrast()</code> in April 2014 (<code>29b7f11</code>), whereas <code>lfcShrink()</code> never referenced <code>replaceCounts</code> until October 2026. Proposition 1 formally proves the resulting score/sign contradiction, working-model Hessian variance collapse, and algebraic sign preservation of <code>ashr</code>. Across 48 Monte Carlo stress tests (DESeq2 1.46.0 and 1.50.2), default hybrid <code>lfcShrink</code> produces 0.0% 95% interval coverage under single-sample spikes and 7.55% full-list false-sign rate at <code>s &lt; 0.005</code>. Across 16 TCGA cancer cohorts (7,762 biopsies; 533,223 gene–cohort tests), default <code>apeglm</code> flips 1,301 (<code>poscounts</code>) / 1,414 (<code>ratio</code>) statistically significant (<code>padj &lt; 0.05</code>) genes across all 16/16 cohorts (93.5% Wilcoxon rank agreement; 1,301 → 0 and 1,414 → 0 after the 5-line fix; nested 4-cohort multi-estimator subset in BRCA, KICH, ESCA, COAD = 564 flips). Live OpenAlex and PubMed Central queries (queried November 2026) identify 107,567 DESeq2 citations (2014–Nov 2026), 2,376 <code>apeglm</code> citations (2019–Nov 2026; 1,273 since Jan 2024), and 2,108 open-access PMC full-text papers (Apr 2017–Nov 2026) naming <code>DESeq2</code> with <code>lfcShrink</code>/<code>apeglm</code>, with 21.3% (45/211 consecutive Dec 2024–Nov 2026 PMC papers, screened 24 Nov 2026) crossing <code>n &gt;= 7</code> (~450–500+ exposed OA lower bound). Across 12/12 high-visibility and recent published <code>n &gt;= 7</code> studies purposively selected for visibility and downloadable raw integer counts and audited live (2021–Nov 2026; a purposive visibility sample—not an exhaustive replay of all 45 <code>n &gt;= 7</code> papers from the 211-paper prevalence screen—with zero suppressed nulls among live-audited cohorts, plus 6 code-audited negative controls/near-misses), 12/12 were altered and 11/12 (91.7%) suffered statistically significant (<code>padj &lt; 0.05</code>) sign reversals (443 deduplicated flips), including altered dots in Gorelick et al. (<em>Nature Metabolism</em> 2021) Main Fig. 4b and 2/2 externally significant atrial-fibrillation genes (Leblanc et al., <em>Nature Cardiovascular Research</em> 2025) validating the fixed direction in an independent 180-patient cohort (<code>GSE69890</code>). Python's <code>PyDESeq2 0.6.0</code> (the Python DESeq2 mirror) exhibits the identical Cook's count-assay mismatch. Extending this forensic approach to <code>DESeq2</code>'s C++ core and four other flagship RNA-seq packages (<code>PyDESeq2</code>, <code>limma</code>, <code>edgeR</code>, <code>sva</code>) surfaced additional live issues being submitted to maintainers and released separately in Part 2.</p><p><strong>Author Note &amp; Epistemic Scope:</strong> The author is a secondary science teacher (Bachelor of Biomedical Science [Advanced Medical Research] and Master of Teaching, University of Newcastle, NSW, Australia) and AI orchestrator rather than a formally trained biostatistician or working bioinformatician (the TCGA pan-cancer reanalysis that surfaced this DESeq2 bug grew out of his final undergraduate drug-repurposing project: GEPIA → Human Protein Atlas → DrugBank). Conducted by directing Google Neon agents in stock Antigravity CLI, this audit does not claim hand derivation of every negative-binomial empirical Bayes proof; every conclusion rests on directly falsifiable executable R/Python scripts, 48 Monte Carlo stress tests, 16 TCGA cohorts, live replays of 12 published cohorts, independent non-DESeq2 comparators, and open archived ledgers. Formal scrutiny and critique from professional biostatisticians are explicitly welcomed.</p>",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "DESeq2",
+      "lfcShrink",
+      "apeglm",
+      "RNA-seq",
+      "differential expression",
+      "PyDESeq2",
+      "limma",
+      "edgeR",
+      "bioinformatics",
+      "reproducibility",
+      "AI for science"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/thelovelab/DESeq2/issues/136",
+        "relation": "references",
+        "resource_type": "other"
+      },
+      {
+        "identifier": "https://github.com/thelovelab/DESeq2/commit/66bb31ad3a9f745ce2d2b770038e90a67aa8ee54",
+        "relation": "references",
+        "resource_type": "other"
+      },
+      {
+        "identifier": "https://support.bioconductor.org/p/9153251/",
+        "relation": "references",
+        "resource_type": "other"
+      },
+      {
+        "identifier": "https://github.com/scverse/PyDESeq2/issues/347",
+        "relation": "references",
+        "resource_type": "other"
+      },
+      {
+        "identifier": "https://github.com/scverse/PyDESeq2/issues/519",
+        "relation": "references",
+        "resource_type": "other"
+      },
+      {
+        "identifier": "https://github.com/UmbertoPalatini/DeSeq2_DEGs_OutlierDetector",
+        "relation": "references",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "10.1186/s13059-014-0550-8",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1093/bioinformatics/bty895",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1093/biostatistics/kxw041",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1186/s13059-022-02648-4",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1186/s13059-024-03230-w",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1093/bioinformatics/btad547",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1093/nar/gkaf018",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1093/nar/gku310",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1186/gb-2014-15-2-r29",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1093/nar/gkv412",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1093/nar/gkv007",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1093/nargab/lqaa078",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1093/nargab/lqaa093",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1016/j.ajhg.2018.10.025",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1038/s41467-021-25040-5",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1038/s42255-021-00378-8",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1016/j.ccell.2022.10.001",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1038/s41467-023-42635-2",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.7554/eLife.88895",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1038/s41586-024-07185-7",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1186/s13048-024-01556-4",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1038/s44161-025-00626-0",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1038/s42003-025-07700-0",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1038/s41598-025-96924-5",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.3389/fimmu.2025.1572789",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1016/j.celrep.2025.115767",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1186/s13059-025-03628-0",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1038/s41541-025-01234-6",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.3390/biomedicines13112640",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1038/s41467-025-66590-2",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1038/s41598-025-30401-x",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1038/s41598-025-33260-8",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1186/s13059-026-03936-z",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.3389/fimmu.2026.1894080",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1038/s41598-026-72125-6",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.1007/s12035-026-06169-0",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      }
+    ],
+    "references": [
+      "Love, M. I., Huber, W. & Anders, S. Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. Genome Biol. 15, 550 (2014). doi:10.1186/s13059-014-0550-8",
+      "Zhu, A., Ibrahim, J. G. & Love, M. I. Heavy-tailed prior distributions for sequence count data: removing the noise and preserving large differences. Bioinformatics 35, 2084-2092 (2019). doi:10.1093/bioinformatics/bty895",
+      "Stephens, M. False discovery rates: a new deal. Biostatistics 18, 275-294 (2017). doi:10.1093/biostatistics/kxw041",
+      "Li, Y., Ge, X., Peng, F., Li, W. & Li, J. J. Exaggerated false positives by popular differential expression methods when analyzing human population samples. Genome Biol. 23, 79 (2022). doi:10.1186/s13059-022-02648-4",
+      "Yang, L., Zhang, X. & Chen, J. Winsorization greatly reduces false positives by popular differential expression methods when analyzing human population samples. Genome Biol. 25, 282 (2024). doi:10.1186/s13059-024-03230-w",
+      "Arnold, J. (musharna). DESeq2 GitHub Issue #136: lfcShrink (apeglm and normal) uses original counts for genes refit after outlier replacement (1 October 2026). https://github.com/thelovelab/DESeq2/issues/136",
+      "Love, M. I. DESeq2 documentation commit 66bb31ad3a9f745ce2d2b770038e90a67aa8ee54 (1 October 2026). https://github.com/thelovelab/DESeq2/commit/66bb31ad3a9f745ce2d2b770038e90a67aa8ee54",
+      "Bioconductor Support #9153251: lfc direction of effect flipped for ashr, apeGLM, but accurate to biological data for non-shrunken. https://support.bioconductor.org/p/9153251/",
+      "Muzellec, B., Telenczuk, M., Cabeli, V. & Andreux, M. PyDESeq2: a python package for bulk RNA-seq differential expression analysis. Bioinformatics 39, btad547 (2023). doi:10.1093/bioinformatics/btad547",
+      "Chen, Y. et al. edgeR v4: powerful differential analysis of sequencing data with expanded functionality and improved support for small counts and larger datasets. Nucleic Acids Res. (2025). doi:10.1093/nar/gkaf018",
+      "Zhou, X., Lindsay, H. & Robinson, M. D. Robustly detecting differential expression in RNA sequencing data using observation weights. Nucleic Acids Res. 42(11), e91 (2014). doi:10.1093/nar/gku310",
+      "Law, C. W., Chen, Y., Shi, W. & Smyth, G. K. voom: precision weights unlock linear model analysis tools for RNA-seq read counts. Genome Biol. 15, R29 (2014). doi:10.1186/gb-2014-15-2-r29",
+      "Liu, R. et al. Why weight? Modelling sample and observational level variability improves power in RNA-seq analyses. Nucleic Acids Res. 43, e97 (2015). doi:10.1093/nar/gkv412",
+      "Ritchie, M. E. et al. limma powers differential expression analyses for RNA-sequencing and microarray studies. Nucleic Acids Res. 43, e47 (2015). doi:10.1093/nar/gkv007",
+      "Zhang, Y., Parmigiani, G. & Johnson, W. E. ComBat-seq: batch effect adjustment for RNA-seq count data. NAR Genom. Bioinform. 2(3), lqaa078 (2020). doi:10.1093/nargab/lqaa078",
+      "Gauthier, M., Agniel, D., Thiebaut, R. & Hejblum, B. P. dearseq: a variance component score test for RNA-seq differential analysis that effectively controls the false discovery rate. NAR Genom. Bioinform. 2(4), lqaa093 (2020). doi:10.1093/nargab/lqaa093",
+      "Brechtmann, F. et al. OUTRIDER: A statistical method for detecting aberrantly expressed genes in RNA sequencing data. Am. J. Hum. Genet. 103(6), 907-917 (2018). doi:10.1016/j.ajhg.2018.10.025",
+      "Palatini, U. DeSeq2_DEGs_OutlierDetector. GitHub. https://github.com/UmbertoPalatini/DeSeq2_DEGs_OutlierDetector",
+      "Sarma, A. et al. Tracheal aspirate RNA sequencing identifies distinct immunological features of COVID-19 ARDS. Nat. Commun. 12, 5152 (2021). doi:10.1038/s41467-021-25040-5",
+      "Gorelick, A. N. et al. Respiratory complex and tissue lineage drive recurrent mutations in tumour mtDNA. Nat. Metab. 3, 558-570 (2021). doi:10.1038/s42255-021-00378-8",
+      "Li, K. et al. Multi-omic analyses of changes in the tumor microenvironment of pancreatic adenocarcinoma following neoadjuvant treatment with anti-PD-1 therapy. Cancer Cell (2022). doi:10.1016/j.ccell.2022.10.001",
+      "Rediti, M. et al. Immunological and clinicopathological features predict HER2-positive breast cancer prognosis in the neoadjuvant NeoALTTO and CALGB 40601 randomized trials. Nat. Commun. 14, 7053 (2023). doi:10.1038/s41467-023-42635-2",
+      "Lin, M. S. et al. Transcriptional immune suppression and up-regulation of double-stranded DNA damage and repair repertoires in ecDNA-containing tumors. eLife 12, RP88895 (2024). doi:10.7554/eLife.88895",
+      "Haney, M. S. et al. APOE4/4 is linked to damaging lipid droplets in Alzheimer's disease microglia. Nature (2024). doi:10.1038/s41586-024-07185-7",
+      "Carey, K. M. et al. Subtype-specific analysis of gene co-expression networks and immune cell profiling reveals high grade serous ovarian cancer subtype linkage to variable immune microenvironment. J. Ovarian Res. 17, 240 (2024). doi:10.1186/s13048-024-01556-4",
+      "Leblanc, F. J. A. et al. Single-nucleus multi-omics implicates androgen receptor signaling in cardiomyocytes and NR4A1 regulation in fibroblasts during atrial fibrillation. Nat. Cardiovasc. Res. 4, 433-444 (2025). doi:10.1038/s44161-025-00626-0",
+      "Ren, Y. et al. Multi-omics insights into the molecular signature and prognosis of hypopharyngeal squamous cell carcinoma. Commun. Biol. 8, 370 (2025). doi:10.1038/s42003-025-07700-0",
+      "Duru, I. C. et al. Comparison of phage and plasmid populations in the gut microbiota between Parkinson's disease patients and controls. Sci. Rep. 15, 13723 (2025). doi:10.1038/s41598-025-96924-5",
+      "Berger, A. H. et al. High-resolution transcriptional impact of AIRE: effects of pathogenic variants p.Arg257Ter, p.Cys311Tyr, and polygenic risk variant p.Arg471Cys. Front. Immunol. 16, 1572789 (2025). doi:10.3389/fimmu.2025.1572789",
+      "Patty, B. J. et al. Widespread impact of nucleosome remodelers on transcription at cis-regulatory elements. Cell Rep. 44, 115767 (2025). doi:10.1016/j.celrep.2025.115767",
+      "Bresnahan, S. T. et al. Intragenomic conflict associated with extreme phenotypic plasticity in queen-worker caste determination in honey bees (Apis mellifera). Genome Biol. 26, 171 (2025). doi:10.1186/s13059-025-03628-0",
+      "Chiaro, J. et al. Proteogenomic approach to immunopeptidomics of ovarian tumors identifies shared peptide vaccine candidates. npj Vaccines 10, 195 (2025). doi:10.1038/s41541-025-01234-6",
+      "Chow, M. Y. et al. A prognostic neuromodulation-related gene signature identifies immunomodulation and tumour-associated hallmarks in glioblastoma. Biomedicines 13, 2640 (2025). doi:10.3390/biomedicines13112640",
+      "Papagiannis, A. et al. Palbociclib and endocrine therapy diminish adaptive anti-tumor immunity in early breast cancer: The NeoRHEA phase 2 study. Nat. Commun. 16, 11659 (2025). doi:10.1038/s41467-025-66590-2",
+      "Ijaz, T. et al. Explainable machine learning identifies immune-inflammatory biomarkers and therapeutic candidates in drug-resistant epilepsy. Sci. Rep. 16, 965 (2025). doi:10.1038/s41598-025-30401-x",
+      "Donato, L. et al. Comprehensive transcriptomic analysis reveals canonical and novel pathways modulated by nanoceria in mammalian retinal degeneration. Sci. Rep. 16, 3689 (2026). doi:10.1038/s41598-025-33260-8",
+      "Safina, K. R. et al. An inflammatory and quiescent HSC subpopulation expands with age in humans. Genome Biol. 27, 30 (2026). doi:10.1186/s13059-026-03936-z",
+      "Wolf, C. L. et al. Plectin promotes an aggressive phenotype and represses cytotoxic T cell activity in pancreatic cancer. Front. Immunol. 17, 1894080 (2026). doi:10.3389/fimmu.2026.1894080",
+      "Swain Lenz, D. et al. Engineered pediatric human muscle models the interferon-driven transcriptome of juvenile dermatomyositis. Sci. Rep. 16, 32500 (2026). doi:10.1038/s41598-026-72125-6",
+      "Alsamman, A. M. et al. NeuroBase: A web-based transcriptomic resource and R package for cross-disorder analysis of neurodegenerative and neuropsychiatric diseases. Mol. Neurobiol. 63, 1028 (2026). doi:10.1007/s12035-026-06169-0"
+    ],
+    "notes": "Contact: ben@whetstone.com.au. Credit for first reporting the DESeq2 lfcShrink raw-vs-replaced count mismatch upstream belongs to Jaret Arnold (GitHub: musharna, Virginia Tech) in thelovelab/DESeq2#136 (1 October 2026). Code files in code/ are dual-licensed under MIT; manuscripts, figures, interactive HTML, and data tables are CC-BY-4.0."
+  }
+}

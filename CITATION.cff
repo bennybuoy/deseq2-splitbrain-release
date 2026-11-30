@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+title: "One row, two datasets: a silent bug in DESeq2 lfcShrink — empirical scope, calibration collapse, and 12 high-visibility biomedical studies"
+message: "If you use this audit, diagnostic R script, or companion datasets, please cite this release."
+type: dataset
+authors:
+  - family-names: "Kamholtz"
+    given-names: "Ben"
+    email: "ben@whetstone.com.au"
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0002-7144-2239"
+date-released: "2026-11-27"
+version: "1.0.0"
+doi: "10.5281/zenodo.24589134"
+url: "https://doi.org/10.5281/zenodo.24589134"
+license: MIT
+keywords:
+  - DESeq2
+  - lfcShrink
+  - apeglm
+  - RNA-seq
+  - differential expression
+  - PyDESeq2
+  - limma
+  - edgeR
+  - reproducibility
+  - bioinformatics software audit
+references:
+  - type: generic
+    title: "DESeq2 GitHub Issue #136: lfcShrink (apeglm and normal) uses original counts for genes refit after outlier replacement"
+    authors:
+      - family-names: "Arnold"
+        given-names: "Jaret"
+    year: 2026
+    url: "https://github.com/thelovelab/DESeq2/issues/136"

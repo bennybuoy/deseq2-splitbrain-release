@@ -1,0 +1,192 @@
+{
+  "rnaseq_cells_over_intmax": 5,
+  "rnaseq_genes_over_intmax": 4,
+  "rnaseq_max_adj": 420379358260,
+  "rnaseq_sub_intmax_blowups": 29,
+  "rnaseq_surviving_distorted": 10,
+  "ttseq_cells_over_intmax": 10,
+  "ttseq_features_over_intmax": 6,
+  "ttseq_max_adj": 1373529875124,
+  "ttseq_surviving_distorted": 3,
+  "overflow_details": [
+    {
+      "assay": "RNAseq",
+      "gene": "Gm12834",
+      "sample": "Rad54bKD_Rep2",
+      "raw": 2,
+      "adj": 7598275500,
+      "row_raw_max": 3,
+      "row_raw_nonzero": 24
+    },
+    {
+      "assay": "RNAseq",
+      "gene": "Rp31-ps19",
+      "sample": "Rad54lKD_Rep1",
+      "raw": 3,
+      "adj": 9456766930,
+      "row_raw_max": 3,
+      "row_raw_nonzero": 28
+    },
+    {
+      "assay": "RNAseq",
+      "gene": "Gm11950",
+      "sample": "Ep400KD_Rep2",
+      "raw": 7,
+      "adj": 420379358260,
+      "row_raw_max": 7,
+      "row_raw_nonzero": 29
+    },
+    {
+      "assay": "RNAseq",
+      "gene": "Gm11950",
+      "sample": "Ep400KD_Rep1",
+      "raw": 2,
+      "adj": 260823763431,
+      "row_raw_max": 7,
+      "row_raw_nonzero": 29
+    },
+    {
+      "assay": "RNAseq",
+      "gene": "Gm26619",
+      "sample": "Chd8KD_Rep1",
+      "raw": 2,
+      "adj": 9561529788,
+      "row_raw_max": 5,
+      "row_raw_nonzero": 25
+    },
+    {
+      "assay": "TTseq",
+      "gene": "DHS__9463,DHS__9464",
+      "sample": "Rad54bKD_Rep1",
+      "raw": 3,
+      "adj": 26759862951,
+      "row_raw_max": 10,
+      "row_raw_nonzero": 48
+    },
+    {
+      "assay": "TTseq",
+      "gene": "DHS__9463,DHS__9464",
+      "sample": "Rad54bKD_Rep2",
+      "raw": 3,
+      "adj": 28471300966,
+      "row_raw_max": 10,
+      "row_raw_nonzero": 48
+    },
+    {
+      "assay": "TTseq",
+      "gene": "DHS__65593,DHS__65594",
+      "sample": "HltfKD_Rep1",
+      "raw": 4,
+      "adj": 2538990149,
+      "row_raw_max": 9,
+      "row_raw_nonzero": 48
+    },
+    {
+      "assay": "TTseq",
+      "gene": "DHS__84879,DHS__84880,DHS__84881",
+      "sample": "Smarca5KD_Rep2",
+      "raw": 4,
+      "adj": 151404042707,
+      "row_raw_max": 8,
+      "row_raw_nonzero": 50
+    },
+    {
+      "assay": "TTseq",
+      "gene": "DHS__84879,DHS__84880,DHS__84881",
+      "sample": "Zranb3KD_Rep1",
+      "raw": 8,
+      "adj": 1373529875124,
+      "row_raw_max": 8,
+      "row_raw_nonzero": 50
+    },
+    {
+      "assay": "TTseq",
+      "gene": "Gm8122-201_ENSMUST00000165988.1_AS",
+      "sample": "HltfKD_Rep1",
+      "raw": 2,
+      "adj": 11093519158,
+      "row_raw_max": 6,
+      "row_raw_nonzero": 35
+    },
+    {
+      "assay": "TTseq",
+      "gene": "Ccr6-207_ENSMUST00000231340.1_AS,Ccr6-202_ENSMUST00000164411.9_AS",
+      "sample": "ShprhKD_Rep1",
+      "raw": 2,
+      "adj": 5829814409,
+      "row_raw_max": 6,
+      "row_raw_nonzero": 39
+    },
+    {
+      "assay": "TTseq",
+      "gene": "Ccr6-207_ENSMUST00000231340.1_AS,Ccr6-202_ENSMUST00000164411.9_AS",
+      "sample": "ShprhKD_Rep2",
+      "raw": 2,
+      "adj": 6383779732,
+      "row_raw_max": 6,
+      "row_raw_nonzero": 39
+    },
+    {
+      "assay": "TTseq",
+      "gene": "Zfp768-201_ENSMUST00000060783.6_AS,Zfp768-202_ENSMUST00000205266.1_AS",
+      "sample": "HltfKD_Rep1",
+      "raw": 2,
+      "adj": 122529634933,
+      "row_raw_max": 6,
+      "row_raw_nonzero": 47
+    },
+    {
+      "assay": "TTseq",
+      "gene": "Zfp768-201_ENSMUST00000060783.6_AS,Zfp768-202_ENSMUST00000205266.1_AS",
+      "sample": "HltfKD_Rep2",
+      "raw": 2,
+      "adj": 121849386748,
+      "row_raw_max": 6,
+      "row_raw_nonzero": 47
+    }
+  ],
+  "kd_deseq2_repro": {
+    "Ep400": {
+      "cells_over_intmax": 2,
+      "na_coerced": 2,
+      "na_genes": "Gm11950",
+      "n_kept": 17012,
+      "n_sig": 1494,
+      "n_distorted_sig": 0,
+      "n_cooks_replaced": 25,
+      "n_sig_lfcShrink_flips": 0
+    },
+    "Chd8": {
+      "cells_over_intmax": 1,
+      "na_coerced": 1,
+      "na_genes": "Gm26619",
+      "n_kept": 16904,
+      "n_sig": 192,
+      "n_distorted_sig": 0,
+      "n_cooks_replaced": 8,
+      "n_sig_lfcShrink_flips": 0
+    },
+    "Chd2": {
+      "cells_over_intmax": 0,
+      "na_coerced": 0,
+      "na_genes": [],
+      "n_kept": 17022,
+      "n_sig": 20,
+      "n_distorted_sig": 0,
+      "n_cooks_replaced": 19,
+      "n_sig_lfcShrink_flips": 0
+    },
+    "Ino80": {
+      "cells_over_intmax": 0,
+      "na_coerced": 0,
+      "na_genes": [],
+      "n_kept": 16917,
+      "n_sig": 1219,
+      "n_distorted_sig": 20,
+      "n_cooks_replaced": 29,
+      "n_sig_lfcShrink_flips": 0
+    }
+  },
+  "sva_3_54_repro_max": 418388230504,
+  "sva_3_54_repro_genes_over_intmax": 4
+}
